@@ -111,7 +111,7 @@
 "c": "Structures conditionnelles",
 "e": "Selon … Fin Selon",
 "a": "Selon <Sélecteur>\n  Valeur1_1[, Valeur1_2, …] : Traitement1\n  Valeur2_1 .. Valeur2_2 : Traitement2\n  [Sinon TraitementN]\nFin Selon",
-"p": "if Sélecteur == Val1:\n    Traitement1\nelif Sélecteur in {Val2, Val3, Val4}:\n    Traitement2\nelif Sélecteur in range(Val5, Val6 + 1):\n    Traitement3\nelse:\n    TraitementN",
+"p": "if Sélecteur == Val1:\n    Traitement1\nelif Sélecteur in {Val2, Val3, Val4}:\n    Traitement2\nelif Sélecteur in range(Val5, Val6 + 1):   # intervalle Val5 .. Val6\n    Traitement3\nelse:\n    TraitementN",
 "d": "Choix multiple. Le sélecteur doit être de type scalaire. Une valeur, plusieurs valeurs séparées par des virgules ou un intervalle Valeur .. Valeur.",
 "n": 2,
 "r": "Python ≤ 3.9 : if / elif (ci-contre) ; Python ≥ 3.10 : match / case, avec case Val2 | Val3 | Val4 et case Sélecteur if Val5 <= Sélecteur <= Val6. Pour un intervalle de caractères, utiliser le code ASCII (ord). La convention 2021 écrivait FinSelon."
@@ -120,7 +120,7 @@
 "c": "Structures itératives",
 "e": "Pour … de … à … [Pas = valeur_pas] Faire … Fin Pour",
 "a": "Pour Compteur de Début à Fin [Pas = valeur_pas] Faire\n  Traitement\nFin Pour",
-"p": "for i in range(Début, Fin + 1, Pas):   # pas positif\nfor i in range(Début, Fin - 1, Pas):   # pas négatif",
+"p": "for i in range(Début, Fin + 1, Pas):   # pas positif : Fin + 1\nfor i in range(Début, Fin - 1, Pas):   # pas négatif : Fin - 1",
 "d": "Boucle à compteur. Le pas, facultatif, vaut 1 par défaut ; il peut être positif ou négatif.",
 "n": 2,
 "r": "Éviter de modifier le compteur dans le traitement. La convention 2021 écrivait FinPour."
@@ -138,7 +138,7 @@
 "c": "Structures itératives",
 "e": "Répéter … Jusqu'à",
 "a": "Répéter\n  traitement\nJusqu'à cond",
-"p": "valide = False\nwhile valide == False:\n    Traitement\n    valide = (Condition de sortie)",
+"p": "valide = False                 # indicateur de sortie\nwhile valide == False:\n    Traitement\n    valide = (Condition de sortie)   # vrai : on sort de la boucle",
 "d": "Boucle exécutée au moins une fois, arrêt quand la condition devient vraie.",
 "n": 2,
 "r": "Pas d'équivalent Python : indicateur valide. Ni break, ni continue, ni pass. La structure Répéter doit être enseignée bien qu'elle n'ait pas de correspondance en Python (convention 2021)."
@@ -147,7 +147,7 @@
 "c": "Modules",
 "e": "Procédure",
 "a": "Procédure Saisir (@n : Entier)\nDEBUT\n  Traitement\nFIN",
-"p": "def maj():\n    global s\n    ...",
+"p": "def maj():\n    global s          # paramètre @ : variable globale, aucun return\n    ...",
 "d": "Module sans valeur de retour. Mode de passage par référence (adresse) : le symbole @ avant le nom du paramètre ; plusieurs paramètres de même type passés par adresse : @ A, B : Entier. Appel : Nom_procédure (pe1, pe2, …), c'est une instruction.",
 "n": 2,
 "r": "Python (convention 2021) : 1ère démarche = paramètres par adresse absents de l'entête et déclarés global dans le corps (aucun return) ; 2ème démarche = return des valeurs. Le guide retient la 1ère démarche."
@@ -156,7 +156,7 @@
 "c": "Modules",
 "e": "Fonction … Retourner",
 "a": "Fonction carre (x : Entier) : Entier\nDEBUT\n  Retourner x * x\nFIN\n\nr ← carre (5)",
-"p": "def carre(x):\n    return x * x",
+"p": "def carre(x):\n    return x * x   # un seul return : un résultat simple",
 "d": "Une fonction retourne un seul résultat de type simple (entier, réel, booléen, caractère, chaîne). L'appel d'une fonction est une expression.",
 "n": 2,
 "r": "Un tableau ne se retourne pas : il se passe en paramètre (procédure)."
@@ -183,7 +183,7 @@
 "c": "Tableaux à deux dimensions",
 "e": "Matrice M [i, j]",
 "a": "Déclaration des objets\nM | Tableau de 3 lignes * 4 colonnes Entier\n\nM [i, j] ← 0",
-"p": "import numpy as np\nM = np.array([[int()] * 5] * 6)\nM[i][j] = 0",
+"p": "import numpy as np\nM = np.array([[int()] * 5] * 6)\nM[i][j] = 0   # ligne i, colonne j",
 "d": "En algorithmique l'indice s'écrit M [i, j] ; en Python M[i][j].",
 "n": 3,
 "r": "Ne jamais écrire M[i][j] dans l'algorithme."
@@ -192,7 +192,7 @@
 "c": "Enregistrements",
 "e": "Type Enregistrement",
 "a": "Nouveau type\nDate = Enregistrement\n  jour, mois, annee : Entier\nFin\nEleve = Enregistrement\n  nom : Chaîne de caractères\n  naissance : Date\n  moy : Réel\nFin\n\nDéclaration des objets\nE | Eleve",
-"p": "E = dict(nom=str(), naissance=dict(jour=int(), mois=int(), annee=int()), moy=float())\nE[\"naissance\"][\"annee\"] = 2008",
+"p": "E = dict(nom=str(), naissance=dict(jour=int(), mois=int(), annee=int()), moy=float())\nE[\"naissance\"][\"annee\"] = 2008   # accès chaîné",
 "d": "Deux méthodes : déclaration directe dans « Déclaration des objets » (Enregistrement … Fin) ou via un nouveau type nommé. Des champs de même type se regroupent (Champ2, Champ3 : Type2). Un champ peut être lui-même un enregistrement (le type interne est défini avant) : accès E.naissance.annee. Affectation en totalité (e1 ← e2) ou champ par champ.",
 "n": 3,
 "r": "Imbrication et tableaux d'enregistrements : convention 2021 (6.3.3). Python : dict(…) au lieu de { } selon les règles du guide."
@@ -201,7 +201,7 @@
 "c": "Enregistrements",
 "e": "Tableau d'enregistrements",
 "a": "Déclaration des objets\nT | Tableau de 30 Eleve\n\nT[i].nom ← \"Ali\"\nT[i].naissance.annee ← 2008",
-"p": "T = np.array([None] * 30)\nfor i in range(30):\n    T[i] = dict(nom=str(), moy=float())\nT[i][\"nom\"] = \"Ali\"",
+"p": "T = np.array([None] * 30)\nfor i in range(30):   # un dict distinct par case\n    T[i] = dict(nom=str(), moy=float())\nT[i][\"nom\"] = \"Ali\"",
 "d": "Le type d'élément doit être un type nommé (Eleve) défini dans « Nouveau type ». Accès : T[i].champ ; avec imbrication T[i].naissance.annee.",
 "n": 3,
 "r": "Les conventions ne donnent pas de déclaration Python d'un tableau d'enregistrements : chaque case reçoit son propre dict (ne pas écrire [dict(…)] * 30, qui partage un même dict)."
@@ -209,8 +209,8 @@
 {
 "c": "Recherches",
 "e": "Recherche séquentielle",
-"a": "Tant que (i < n) Et (T[i] ≠ x) Faire\n  i ← i + 1\nFin Tant que",
-"p": "while i < n and T[i] != x:\n    i = i + 1",
+"a": "Tant que (i < n) Et (T[i] ≠ x) Faire   { tester i < n avant T[i] }\n  i ← i + 1\nFin Tant que",
+"p": "while i < n and T[i] != x:   # i < n d'abord : évite un indice hors du tableau\n    i = i + 1",
 "d": "Parcourt le tableau case par case.",
 "n": 3,
 "r": "En Python on écrit i = i + 1 (jamais +=)."
@@ -218,8 +218,8 @@
 {
 "c": "Recherches",
 "e": "Recherche dichotomique",
-"a": "Tableau trié : milieu ← (d + f) Div 2",
-"p": "m = (d + f) // 2",
+"a": "Tableau trié : milieu ← (d + f) Div 2   { d et f : bornes de la partie restante }",
+"p": "m = (d + f) // 2   # division entière : l'indice est un entier",
 "d": "Divise l'intervalle de recherche par deux à chaque étape ; le tableau doit être trié.",
 "n": 3,
 "r": ""
@@ -227,8 +227,8 @@
 {
 "c": "Tris",
 "e": "Tri à bulles",
-"a": "Répéter\n  permut ← faux\n  Pour i de 0 à n-2 Faire\n    Si T[i] > T[i+1] Alors échanger ; permut ← vrai\n    FinSi\n  Fin Pour\nJusqu'à permut = faux",
-"p": "while permut:\n    permut = False\n    for i in range(n - 1): ...",
+"a": "Répéter\n  permut ← faux      { aucun échange pour l'instant }\n  Pour i de 0 à n-2 Faire\n    Si T[i] > T[i+1] Alors échanger ; permut ← vrai   { un échange a eu lieu }\n    FinSi\n  Fin Pour\nJusqu'à permut = faux",
+"p": "while permut:\n    permut = False   # aucun échange pour l'instant\n    for i in range(n - 1): ...",
 "d": "Échange les voisins mal placés jusqu'à ce qu'il n'y ait plus d'échange.",
 "n": 3,
 "r": "Le drapeau s'appelle permut."
@@ -291,7 +291,7 @@
 "c": "Fichiers",
 "e": "Fichiers texte",
 "a": "Ouvrir (\"Chemin\\Nom_physique\", f, \"r\")\nLire (f, ch)\nLire_ligne (f, ch)\nEcrire (f, ch)\nEcrire_nl (f, ch)\nFin_fichier (f)\nFermer (f)",
-"p": "f = open(\"chemin/nom.txt\", \"r\")\nch = f.readline().rstrip()\nf.write(ch + \"\\n\")\nf.close()",
+"p": "f = open(\"chemin/nom.txt\", \"r\")   # lecture\nch = f.readline().rstrip()   # rstrip() enlève le retour à la ligne\nf.write(ch + \"\\n\")\nf.close()",
 "d": "Déclaration : f | Fichier Texte. Modes : \"r\" lecture, \"w\" écriture (création), \"a\" ajout à la fin. Lire (f, ch) lit la totalité du fichier.",
 "n": 4,
 "r": "rstrip() supprime le retour à la ligne lu. Le pointeur est initialement à zéro."
@@ -300,7 +300,7 @@
 "c": "Fichiers",
 "e": "Fichiers de données (typés)",
 "a": "Ouvrir (\"Chemin\\Nom_physique\", f, \"rb\")\nLire (f, Objet)\nEcrire (f, Objet)\nFin_fichier (f)\nFermer (f)",
-"p": "import pickle as pic\nf = open(\"chemin/nom.dat\", \"rb\")\ne = pic.load(f)\npic.dump(e, f)\nf.close()",
+"p": "import pickle as pic\nf = open(\"chemin/nom.dat\", \"rb\")\ne = pic.load(f)   # lit un enregistrement\npic.dump(e, f)   # écrit un enregistrement\nf.close()",
 "d": "Déclaration : f | Fichier de Type_élément (le type d'élément peut être un enregistrement). Modes : \"rb\" lecture, \"wb\" écriture (création), \"ab\" ajout à la fin. Le pointeur est initialement à zéro.",
 "n": 4,
 "r": "Alias obligatoire : import pickle as pic. Fin_fichier n'a pas de correspondance en Python : on lit dans un try / except (convention 2021)."
@@ -308,8 +308,8 @@
 {
 "c": "Récursivité",
 "e": "Module récursif",
-"a": "Fonction fact (n : Entier) : Entier\nDEBUT\n  Si n = 0 Alors\n    Retourner 1\n  Sinon\n    Retourner n * fact (n - 1)\n  FinSi\nFIN",
-"p": "def fact(n):\n    if n == 0:\n        return 1\n    return n * fact(n - 1)",
+"a": "Fonction fact (n : Entier) : Entier\nDEBUT\n  Si n = 0 Alors\n    Retourner 1                    { cas d'arrêt }\n  Sinon\n    Retourner n * fact (n - 1)   { appel récursif : n diminue }\n  FinSi\nFIN",
+"p": "def fact(n):\n    if n == 0:\n        return 1                 # cas d'arrêt\n    return n * fact(n - 1)",
 "d": "Un module qui s'appelle lui-même, avec un cas d'arrêt.",
 "n": 4,
 "r": "Un seul return par fonction : adapter avec une variable résultat."
