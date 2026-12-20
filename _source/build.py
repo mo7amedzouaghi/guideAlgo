@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = json.load(open(os.path.join(ROOT, "_source/convention/elements.json"), encoding="utf-8"))
 esc = html.escape
 NAV = [("index.html","Accueil",""),("niveau-2.html","2ème année","m2"),("niveau-3.html","3ème année","m3"),
-       ("niveau-4.html","Bac (4ème)","m4"),("referentiel.html","Référentiel",""),("erreurs.html","Erreurs","")]
+       ("niveau-4.html","Bac (4ème)","m4"),("capsules.html","Capsules vidéo",""),("referentiel.html","Référentiel",""),("erreurs.html","Erreurs","")]
 
 def page(fn, titre, corps, niv=""):
     nav = "".join('<a href="%s" class="%s"%s>%s</a>' % (h, c, ' aria-current="page"' if h == fn else "", l) for h, l, c in NAV)
@@ -20,7 +20,7 @@ def page(fn, titre, corps, niv=""):
 <main>{corps}</main>
 <footer class="pied"><div class="pied-in"><div><h4>Guide d'Algorithmique</h4><p>Référence pour les enseignants : syntaxe algorithmique, implémentation Python et erreurs fréquentes, de la 2ème année au Bac.</p><p>Conçu par <span class="signature">Zouaghi Mohamed</span>, professeur d'informatique.</p></div>
 <div><h4>Programme</h4><a href="niveau-2.html">2ème année</a><a href="niveau-3.html">3ème année</a><a href="niveau-4.html">Bac</a><a href="referentiel.html">Référentiel</a></div>
-<div><h4>Voir aussi</h4><a href="erreurs.html">Erreurs fréquentes</a><a href="https://mo7amedzouaghi.github.io/guidesti/" target="_blank" rel="noopener">Guide du Programme STI</a></div></div>
+<div><h4>Voir aussi</h4><a href="capsules.html">Capsules vidéo</a><a href="erreurs.html">Erreurs fréquentes</a><a href="https://mo7amedzouaghi.github.io/guidesti/" target="_blank" rel="noopener">Guide du Programme STI</a></div></div>
 <div class="pied-bas">Guide d'Algorithmique · En cas de doute, la convention officielle fait foi.</div></footer>
 <script src="assets/app.js"></script></body></html>''')
 
@@ -107,6 +107,20 @@ ERR = [("Fin de structure", "Fin Si\nFIN SI\nFIN_SI\nFinPour\nFinTantque\nFinSel
  ("Tri à bulles", "echange ← faux", "permut ← faux", "Le drapeau du tri à bulles se nomme permut.")]
 mods = "".join(f'<article class="notion"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><div class="versus"><div class="faux"><div class="etiq">✗ Incorrect</div>{code(f,"")}</div><div class="juste"><div class="etiq">✔ Conforme</div>{code(j,"")}</div></div><p>{esc(x)}</p></div></article>' for t, f, j, x in ERR)
 page("erreurs.html", "Erreurs fréquentes", bandeau("Erreurs fréquentes", "Les erreurs qui reviennent dans les copies", "Chaque erreur est montrée avec la forme conforme à la convention.", [f"{len(ERR)} erreurs"]) + f'<div class="page pleine"><section class="module">{mods}</section></div>')
+
+
+# Capsules vidéo (QR codes des livres : capsules.html#identifiant)
+CAPS = [
+ ("variables-types","2ème","Variables et types","Déclarer les objets et choisir le bon type.","Capsule_Variables_Types_2eme.mp4"),
+ ("lire-ecrire","2ème","Lire et Écrire","Saisir une valeur et afficher un résultat.","Capsule_Lire_Ecrire_2eme.mp4"),
+ ("quotient-reste","2ème","Quotient et reste (div, mod)","La division euclidienne, pas à pas.","Capsule_Quotient_Reste_2eme.mp4"),
+ ("condition","2ème","La structure conditionnelle","Si … Alors … Sinon, et le Selon.","Capsule_Condition_2eme.mp4"),
+ ("boucle-pour","2ème","La boucle Pour","Répéter un nombre connu de fois.","Capsule_Boucle_Pour_2eme.mp4"),
+ ("tant-que","2ème","La boucle Tant que","Répéter tant qu'une condition est vraie.","Capsule_Tant_Que_2eme.mp4"),
+ ("repeter-jusqua","2ème","La boucle Répéter … Jusqu'à","Exécuter d'abord, tester ensuite.","Capsule_Repeter_Jusqua_2eme.mp4"),
+ ("tri-a-bulles","3ème","Le tri à bulles","Échanger les voisins jusqu'à ce que le tableau soit trié.","Capsule_Tri_a_Bulles_3eme.mp4")]
+cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
+page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><section class="module">{cc}</section></div>')
 
 # Accueil
 cartes = "".join(f'<a class="niveau-carte" href="niveau-{n}.html" style="--c:var(--n{n})"><div class="haut"><b>{n}</b><div><h3>{TITRES[n][0]}</h3><p>{TITRES[n][1]}</p></div></div><ul><li>{TITRES[n][2]}</li></ul></a>' for n in (2, 3, 4))
