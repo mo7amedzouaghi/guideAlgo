@@ -140,7 +140,11 @@ CAPS = [
  ("suite-recurrente","4ème (Bac)","La suite récurrente d'ordre 1","Une seule variable, mise à jour à chaque tour.","Capsule_Suite_Recurrente_Bac.mp4"),
  ("nombre-or","4ème (Bac)","Le nombre d'or","Le quotient de deux termes de Fibonacci.","Capsule_Nombre_Or_Bac.mp4"),
  ("thue-morse","4ème (Bac)","La suite de Thue-Morse","Une chaîne qui s'allonge avec son complément.","Capsule_Thue_Morse_Bac.mp4"),
- ("point-fixe","4ème (Bac)","Le point fixe d'une fonction","Chercher x tel que f(x) = x.","Capsule_Point_Fixe_Bac.mp4")]
+ ("point-fixe","4ème (Bac)","Le point fixe d'une fonction","Chercher x tel que f(x) = x.","Capsule_Point_Fixe_Bac.mp4"),
+ ("pi-euler","4ème (Bac)","π par la formule d'Euler","Une somme d'inverses de carrés.","Capsule_Pi_Euler_Bac.mp4"),
+ ("pi-wallis","4ème (Bac)","π par la formule de Wallis","Un produit de fractions.","Capsule_Pi_Wallis_Bac.mp4"),
+ ("fichier-texte","4ème (Bac)","Le fichier texte","Écrire puis lire ligne par ligne.","Capsule_Fichier_Texte_Bac.mp4"),
+ ("fichier-type","4ème (Bac)","Le fichier typé","Des enregistrements entiers dans un fichier.","Capsule_Fichier_Type_Bac.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
 page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
     + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
