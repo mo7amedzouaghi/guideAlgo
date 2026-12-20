@@ -113,12 +113,18 @@ page("erreurs.html", "Erreurs fréquentes", bandeau("Erreurs fréquentes", "Les 
 CAPS = [
  ("variables-types","2ème","Variables et types","Déclarer les objets et choisir le bon type.","Capsule_Variables_Types_2eme.mp4"),
  ("lire-ecrire","2ème","Lire et Écrire","Saisir une valeur et afficher un résultat.","Capsule_Lire_Ecrire_2eme.mp4"),
- ("quotient-reste","2ème","Quotient et reste (div, mod)","La division euclidienne, pas à pas.","Capsule_Quotient_Reste_2eme.mp4"),
+ ("quotient-reste","2ème","Quotient et reste (Div, Mod)","La division euclidienne, pas à pas.","Capsule_Quotient_Reste_2eme.mp4"),
  ("condition","2ème","La structure conditionnelle","Si … Alors … Sinon, et le Selon.","Capsule_Condition_2eme.mp4"),
  ("boucle-pour","2ème","La boucle Pour","Répéter un nombre connu de fois.","Capsule_Boucle_Pour_2eme.mp4"),
  ("tant-que","2ème","La boucle Tant que","Répéter tant qu'une condition est vraie.","Capsule_Tant_Que_2eme.mp4"),
  ("repeter-jusqua","2ème","La boucle Répéter … Jusqu'à","Exécuter d'abord, tester ensuite.","Capsule_Repeter_Jusqua_2eme.mp4"),
- ("tri-a-bulles","3ème","Le tri à bulles","Échanger les voisins jusqu'à ce que le tableau soit trié.","Capsule_Tri_a_Bulles_3eme.mp4")]
+ ("tableau","2ème","Le tableau à une dimension","Déclarer, remplir et parcourir un tableau.","Capsule_Tableau_2eme.mp4"),
+ ("tri-a-bulles","3ème","Le tri à bulles","Échanger les voisins jusqu'à ce que le tableau soit trié.","Capsule_Tri_a_Bulles_3eme.mp4"),
+ ("matrice","3ème","La matrice","Lignes, colonnes et parcours par deux boucles.","Capsule_Matrice_3eme.mp4"),
+ ("enregistrement","3ème","L'enregistrement","Regrouper des champs de types différents.","Capsule_Enregistrement_3eme.mp4"),
+ ("recherche-sequentielle","3ème","La recherche séquentielle","Parcourir jusqu'à trouver x ou arriver à la fin.","Capsule_Recherche_Sequentielle_3eme.mp4"),
+ ("recherche-dichotomique","3ème","La recherche dichotomique","Couper le tableau trié en deux à chaque étape.","Capsule_Recherche_Dichotomique_3eme.mp4"),
+ ("tri-selection","3ème","Le tri par sélection","Chercher le minimum et le placer à sa position.","Capsule_Tri_Selection_3eme.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
 page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
     + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
