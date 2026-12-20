@@ -128,7 +128,11 @@ CAPS = [
  ("divisibilite","3ème","Les règles de divisibilité","Dernier chiffre, somme des chiffres, Mod et Div.","Capsule_Divisibilite_3eme.mp4"),
  ("bases","4ème (Bac)","Conversion entre bases","Divisions successives et schéma de Horner.","Capsule_Bases_Bac.mp4"),
  ("approximation","4ème (Bac)","Approximation par une suite","Calculer e avec une précision Epsilon.","Capsule_Approximation_Bac.mp4"),
- ("tri-insertion-recursif","4ème (Bac)","Le tri par insertion récursif","Trier le début, puis insérer le dernier élément.","Capsule_Tri_Insertion_Recursif_Bac.mp4")]
+ ("tri-insertion-recursif","4ème (Bac)","Le tri par insertion récursif","Trier le début, puis insérer le dernier élément.","Capsule_Tri_Insertion_Recursif_Bac.mp4"),
+ ("tri-rapide","4ème (Bac)","Le tri rapide","Un pivot, deux parties, la récursivité.","Capsule_Tri_Rapide_Bac.mp4"),
+ ("tri-fusion","4ème (Bac)","Le tri par fusion","Couper, trier chaque moitié, fusionner.","Capsule_Tri_Fusion_Bac.mp4"),
+ ("crible","4ème (Bac)","Le crible d'Ératosthène","Rayer les multiples pour trouver les nombres premiers.","Capsule_Crible_Bac.mp4"),
+ ("glouton-monnaie","4ème (Bac)","La stratégie gloutonne : rendu de monnaie","Le meilleur choix local à chaque étape.","Capsule_Glouton_Monnaie_Bac.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
 page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
     + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
