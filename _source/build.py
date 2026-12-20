@@ -152,7 +152,11 @@ CAPS = [
  ("horner","4ème (Bac)","De la base b à la base 10","Le schéma de Horner : n ← n × b + valeur du chiffre.","Capsule_Horner_Bac.mp4"),
  ("tribonacci","4ème (Bac)","La suite de Tribonacci","Chaque terme est la somme des trois précédents.","Capsule_Tribonacci_Bac.mp4"),
  ("mediane","4ème (Bac)","La médiane d'un tableau","On trie une copie, puis on lit la valeur centrale.","Capsule_Mediane_Bac.mp4"),
- ("newton","4ème (Bac)","La racine cubique par Newton","Une approximation corrigée jusqu'à la précision voulue.","Capsule_Newton_Bac.mp4")]
+ ("newton","4ème (Bac)","La racine cubique par Newton","Une approximation corrigée jusqu'à la précision voulue.","Capsule_Newton_Bac.mp4"),
+ ("hanoi","4ème (Bac)","Les tours de Hanoï","Deux appels récursifs autour d'un déplacement.","Capsule_Hanoi_Bac.mp4"),
+ ("nombres-amiables","4ème (Bac)","Les nombres amiables","Deux nombres qui s'échangent leurs diviseurs.","Capsule_Amiables_Bac.mp4"),
+ ("chiffres-romains","4ème (Bac)","Les chiffres romains","Deux tableaux parallèles, du plus grand au plus petit.","Capsule_Romains_Bac.mp4"),
+ ("multiplication-russe","4ème (Bac)","La multiplication russe","On divise A par 2, on double B.","Capsule_Russe_Bac.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
 page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
     + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
