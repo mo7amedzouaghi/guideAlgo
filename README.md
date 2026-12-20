@@ -13,7 +13,6 @@ Les données sont dans `_source/convention/elements.json`. Après modification :
 ## Mise en ligne (GitHub Pages)
 Settings → Pages → Deploy from a branch → `main` / racine.
 
-## À confirmer contre le document officiel
-- notation du pas de la boucle Pour ;
-- forme détaillée de Selon … Fin Selon ;
-- contenu précis du Bac (tris avancés, optimisation).
+## Sources
+- Conventions algorithmiques & implémentation en Python (2021-2022)
+- Aides pédagogiques 2024-2025 (Bac SI) et 2026 (2ème, 3ème)

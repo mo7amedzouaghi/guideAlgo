@@ -13,7 +13,7 @@
   --texte: #1c2536;
   --texte-2: #4a5568;
   --ligne: #dbe3ee;
-  --code-bg: #0F172A;
+  --code-bg: #ffffff;
   --n2: #1E7B3C;  --n2-pale: #e7f5ec;
   --n3: #1D4ED8;  --n3-pale: #e8efff;
   --n4: #5B2C9F;  --n4-pale: #f1eafb;
@@ -381,3 +381,13 @@ code, pre, .syntaxe, .ref-ex, .puce.mono, .fiche-tete h2 { font-variant-ligature
 .t.ref td pre { min-width: 0; overflow-x: auto; }
 .t.ref td { white-space: normal; overflow-wrap: anywhere; } .t.ref td div { display: block; }
 .t.ref td, .t.ref td * { white-space: normal !important; } .t.ref td pre { white-space: pre-wrap !important; }
+
+/* Codes façon CodeSnap, fond blanc, thème clair VS Code */
+.code { background: #fff !important; border: 1px solid #d0d7de; }
+.code-tete { background: #f3f3f3 !important; color: #333 !important; }
+.code-tete .lang { color: #0451a5 !important; }
+.code pre.language-none, .code pre.language-none code { background: #fff !important; color: #000 !important; white-space: pre-wrap; }
+.t pre { background: #fff !important; color: #000 !important; border: 1px solid #d0d7de; }
+.copier { color: #333 !important; border-color: #c8c8c8 !important; background: #fff !important; }
+.tk-kw { color: #AF00DB; } .tk-ty { color: #0000FF; } .tk-nb { color: #098658; } .tk-st { color: #A31515; } .tk-cm { color: #008000; }
+.code pre, .versus .code, .versus .code pre { background: #fff !important; }

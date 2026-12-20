@@ -27,8 +27,29 @@ def page(fn, titre, corps, niv=""):
 def bandeau(pastille, h1, chapeau, faits):
     return f'<section class="bandeau"><div class="bandeau-grille" aria-hidden="true"></div><div class="bandeau-in"><span class="pastille-niveau">{pastille}</span><br><h1>{h1}</h1><p class="chapeau">{chapeau}</p><div class="bandeau-faits">{"".join("<span>%s</span>" % f for f in faits)}</div></div></section>'
 
+import re as _re
+KW_ALGO = r"\b(Algorithme|ALGORITHME|Début|DEBUT|Fin|FIN|Si|Alors|Sinon|FinSi|Selon|Fin Selon|Pour|de|à|Faire|Fin Pour|Tant que|Fin Tant que|Répéter|Jusqu'à|Retourner|Procédure|Fonction|Et|Ou|Non|Div|Mod|Lire|Ecrire|Ecrire_nl|Lire_Ligne|Ouvrir|Fermer|Fin_Fichier|Pas|TDNT|TDO|Enregistrement|Tableau)\b"
+KW_PY = r"\b(def|return|if|elif|else|for|in|while|import|from|as|global|and|or|not|try|except|match|case|True|False)\b"
+def colorer(txt, lang):
+    t = esc(txt); out = []
+    for ligne in t.split("\n"):
+        c = ""
+        m = _re.search(r"(#.*|\{[^}]*\})$", ligne) if lang in ("Python", "Algo") else None
+        if m and (lang == "Python" and m.group(0).startswith("#") or lang == "Algo" and m.group(0).startswith("{")):
+            c = '<span class="tk-cm">' + m.group(0) + "</span>"; ligne = ligne[:m.start()]
+        ligne = _re.sub(r"(&quot;.*?&quot;)", r'<span class="tk-st">\1</span>', ligne)
+        parts = _re.split(r'(<span class="tk-st">.*?</span>)', ligne)
+        for k in range(0, len(parts), 2):
+            x = parts[k]
+            x = _re.sub(r"\b(\d+(?:\.\d+)?)\b", r'<span class="tk-nb">\1</span>', x)
+            x = _re.sub(KW_PY if lang == "Python" else KW_ALGO, r'<span class="tk-kw">\1</span>', x) if lang in ("Python", "Algo") else x
+            if lang == "Algo": x = _re.sub(r"\b(Entier|Réel|Caractère|Booléen|Chaîne|Constante|Variable|vrai|faux)\b", r'<span class="tk-ty">\1</span>', x)
+            parts[k] = x
+        out.append("".join(parts) + c)
+    return "\n".join(out)
+
 def code(txt, lang):
-    return f'<div class="code"><div class="code-tete"><span><span class="lang">{lang}</span></span><button class="copier" type="button">Copier</button></div><pre class="language-none"><code class="language-none">{esc(txt)}</code></pre></div>'
+    return f'<div class="code"><div class="code-tete"><span><span class="lang">{lang}</span></span><button class="copier" type="button">Copier</button></div><pre class="language-none"><code class="language-none">{colorer(txt, lang)}</code></pre></div>'
 
 def notion(it):
     r = f'<div class="enc att"><b class="ico">!</b><span>{esc(it["r"])}</span></div>' if it["r"] else ""
@@ -46,7 +67,7 @@ def niveau(n):
 
 TITRES = {2: ("2ème année", "Les bases : objets, structures de contrôle et modules", "Types, Lire/Ecrire, conditions, boucles Pour, Tant que et Répéter, procédures et fonctions."),
           3: ("3ème année", "Tableaux, enregistrements, tris et Qt Designer", "Matrices, enregistrements, recherches, tris, arithmétique et interfaces graphiques PyQt5."),
-          4: ("Bac Sciences Informatiques", "Récursivité, fichiers et optimisation", "Récursivité, fichiers texte et binaires, tris avancés, optimisation et Qt avancé.")}
+          4: ("Bac Sciences Informatiques", "Récursivité, fichiers et optimisation", "Fichiers texte et typés, tris par insertion et Shell, récursivité simple, suites, approximation, ListWidget et TableWidget.")}
 for n in (2, 3, 4):
     corps, nb = niveau(n)
     p, h, c = TITRES[n]
@@ -74,8 +95,9 @@ ERR = [("Fin de structure", "Fin Si\nFIN SI\nFIN_SI", "FinSi\nFin Pour\nFin Tant
  ("Indices", "Pour i de 1 à n Faire … T[i]", "Pour i de 0 à n-1 Faire … T[i]", "Les tableaux commencent à l'indice 0."),
  ("Tableau Python", "T = []\nT.append(x)", "from numpy import array\nT = array([int()] * N)", "Pas de liste ni d'append : un tableau déclaré avec numpy."),
  ("Incrémentation", "s += n", "s = s + n", "Pas d'opérateur += dans les codes du programme."),
+ ("Pas de la boucle", "Pour i de 10 à 1 Faire", "Pour i de 10 à 1 [Pas = -1] Faire", "Un pas négatif doit être écrit ; en Python range(10, 0, -1)."),
  ("Arrondi", "round(x, 2)", "\"%.2f\" % x", "round à deux arguments n'est pas utilisé."),
- ("Test numérique", "ch.isdigit()", "ch.isdecimal()", "La convention retient isdecimal."),
+ ("Test numérique", "ch.isnumeric()\nch.isdigit()", "ch.isdecimal()", "On utilise isdecimal, ni isnumeric ni isdigit."),
  ("Boucle infinie", "while True:\n    ...\n    if cond: break", "valide = False\nwhile not valide:\n    ...", "Ni break ni while True : on utilise un indicateur."),
  ("Parcours", "for x in T:", "for i in range(N):\n    x = T[i]", "Pas de for sur une séquence : range avec un indice."),
  ("Procédure", "def maj(s):\n    ...\n    return s", "def maj():\n    global s\n    ...", "Une procédure n'a pas de return : le résultat passe par global (@ dans l'algorithme)."),
@@ -91,5 +113,5 @@ cartes = "".join(f'<a class="niveau-carte" href="niveau-{n}.html" style="--c:var
 regles = ["Fins de structure : FinSi, Fin Pour, Fin Tant que, Fin Selon.", "Ecrire sans accent ; indices des tableaux à partir de 0 ; commentaires entre accolades.", "Matrices : M [i, j] en algorithme, M[i][j] en Python.", "Procédure : paramètre @ en algorithme, global en Python, aucun return.", "Fonction : un seul Retourner, un seul résultat simple.", "Python : numpy.array, import pickle as pic, isdecimal, dict(…) pour les enregistrements ; ni append, ni +=, ni break."]
 page("index.html", "Accueil", bandeau("Guide de l'enseignant", "Enseigner l'algorithmique avec la bonne convention", "Pour chaque notion, la syntaxe algorithmique et son implémentation Python, de la 2ème année au Bac.", [f"{len(D)} éléments", "Algorithme ↔ Python"]) +
  f'<div class="page pleine"><h2 class="titre-section">Choisir un niveau</h2><div class="niveaux">{cartes}</div><h2 class="titre-section">Les règles qui reviennent à tous les niveaux</h2><div class="retenir"><ul class="coches">{"".join("<li>%s</li>" % esc(r) for r in regles)}</ul></div>'
- '<div class="enc att" style="margin-top:24px"><b class="ico">!</b><span>Ce guide est une première version rédigée à partir des conventions de l\'enseignant et des aides pédagogiques 2026. Les points marqués « à confirmer » doivent être relus contre le document officiel.</span></div></div>')
+ '<div class="enc att" style="margin-top:24px"><b class="ico">!</b><span>Sources : Conventions algorithmiques et implémentation en Python (2021-2022), aides pédagogiques 2024-2025 (Bac) et 2026 (2ème, 3ème). Fins de structure selon la convention 2024 (Fin Pour, Fin Tant que, Fin Selon) ; la convention 2021 écrivait FinPour, FinTantque, FinSelon.</span></div></div>')
 print("ok", len(D))
