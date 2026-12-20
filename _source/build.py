@@ -28,7 +28,7 @@ def bandeau(pastille, h1, chapeau, faits):
     return f'<section class="bandeau"><div class="bandeau-grille" aria-hidden="true"></div><div class="bandeau-in"><span class="pastille-niveau">{pastille}</span><br><h1>{h1}</h1><p class="chapeau">{chapeau}</p><div class="bandeau-faits">{"".join("<span>%s</span>" % f for f in faits)}</div></div></section>'
 
 import re as _re
-KW_ALGO = r"\b(Algorithme|ALGORITHME|Début|DEBUT|Fin|FIN|Si|Alors|Sinon|FinSi|Selon|Fin Selon|Pour|de|à|Faire|Fin Pour|Tant que|Fin Tant que|Répéter|Jusqu'à|Retourner|Procédure|Fonction|Et|Ou|Non|Div|Mod|Lire|Ecrire|Ecrire_nl|Lire_Ligne|Ouvrir|Fermer|Fin_Fichier|Pas|TDNT|TDO|Enregistrement|Tableau)\b"
+KW_ALGO = r"\b(Algorithme|ALGORITHME|Début|DEBUT|Fin|FIN|Si|Alors|Sinon|FinSi|Selon|Fin Selon|Pour|de|à|Faire|Fin Pour|Tant que|Fin Tant que|Répéter|Jusqu'à|Retourner|Procédure|Fonction|Et|Ou|Non|Div|Mod|Lire|Ecrire|Ecrire_nl|Écrire|Écrire_nl|Lire_ligne|Lire_Ligne|Ouvrir|Fermer|Fin_fichier|Fin_Fichier|Pas|Nouveau type|TDNT|TDO|Enregistrement|Tableau)\b"
 KW_PY = r"\b(def|return|if|elif|else|for|in|while|import|from|as|global|and|or|not|try|except|match|case|True|False)\b"
 def colorer(txt, lang):
     t = esc(txt); out = []
@@ -65,7 +65,7 @@ def niveau(n):
     mods = "".join(f'<section class="module" id="c{k}"><div class="module-tete"><div><h2>{esc(c)}</h2></div></div>{"".join(notion(i) for i in v)}</section>' for k, (c, v) in enumerate(cats.items()))
     return f'<div class="page"><nav class="sommaire" aria-label="Sommaire"><h2>Sommaire</h2><ol>{som}</ol></nav><div class="contenu">{mods}</div></div>', len(items)
 
-TITRES = {2: ("2ème année", "Les bases : objets, structures de contrôle et modules", "Types, Lire/Ecrire, conditions, boucles Pour, Tant que et Répéter, procédures et fonctions."),
+TITRES = {2: ("2ème année", "Les bases : objets, structures de contrôle et modules", "Types, Lire/Écrire, conditions, boucles Pour, Tant que et Répéter, procédures et fonctions."),
           3: ("3ème année", "Tableaux, enregistrements, tris et Qt Designer", "Matrices, enregistrements, recherches, tris, arithmétique et interfaces graphiques PyQt5."),
           4: ("Bac Sciences Informatiques", "Récursivité, fichiers et optimisation", "Fichiers texte et typés, tris par insertion et Shell, récursivité simple, suites, approximation, ListWidget et TableWidget.")}
 for n in (2, 3, 4):
@@ -89,8 +89,8 @@ corps = bandeau("Référentiel", "Référentiel de la convention", "Chaque élé
 page("referentiel.html", "Référentiel", corps)
 
 # Erreurs fréquentes
-ERR = [("Fin de structure", "Fin Si\nFIN SI\nFIN_SI", "FinSi\nFin Pour\nFin Tant que\nFin Selon", "FinSi s'écrit en un seul mot ; les autres fins s'écrivent en deux mots."),
- ("Affichage", "Écrire(\"Bonjour\")", "Ecrire(\"Bonjour\")", "Ecrire s'écrit sans accent."),
+ERR = [("Fin de structure", "Fin Si\nFIN SI\nFIN_SI\nFinPour\nFinTantque\nFinSelon", "FinSi\nFin Pour\nFin Tant que\nFin Selon", "FinSi s'écrit en un seul mot ; les autres fins s'écrivent en deux mots. FinPour, FinTantque et FinSelon sont les formes de la convention 2021."),
+ ("Affichage", "Afficher (\"Bonjour\")", "Écrire (\"Bonjour\")", "L'affichage se fait avec Écrire ; Écrire_nl ajoute un retour à la ligne."),
  ("Matrice", "M[i][j] ← 0", "M [i, j] ← 0", "Dans l'algorithme, l'indice d'une matrice est M [i, j] ; M[i][j] est la forme Python."),
  ("Indices", "Pour i de 1 à n Faire … T[i]", "Pour i de 0 à n-1 Faire … T[i]", "Les tableaux commencent à l'indice 0."),
  ("Tableau Python", "T = []\nT.append(x)", "from numpy import array\nT = array([int()] * N)", "Pas de liste ni d'append : un tableau déclaré avec numpy."),
@@ -110,8 +110,8 @@ page("erreurs.html", "Erreurs fréquentes", bandeau("Erreurs fréquentes", "Les 
 
 # Accueil
 cartes = "".join(f'<a class="niveau-carte" href="niveau-{n}.html" style="--c:var(--n{n})"><div class="haut"><b>{n}</b><div><h3>{TITRES[n][0]}</h3><p>{TITRES[n][1]}</p></div></div><ul><li>{TITRES[n][2]}</li></ul></a>' for n in (2, 3, 4))
-regles = ["Fins de structure : FinSi, Fin Pour, Fin Tant que, Fin Selon.", "Ecrire sans accent ; indices des tableaux à partir de 0 ; commentaires entre accolades.", "Matrices : M [i, j] en algorithme, M[i][j] en Python.", "Procédure : paramètre @ en algorithme, global en Python, aucun return.", "Fonction : un seul Retourner, un seul résultat simple.", "Python : numpy.array, import pickle as pic, isdecimal, dict(…) pour les enregistrements ; ni append, ni +=, ni break."]
+regles = ["Fins de structure : FinSi, Fin Pour, Fin Tant que, Fin Selon.", "Écrire et Écrire_nl pour l'affichage ; indices des tableaux à partir de 0 ; objets décrits dans « Déclaration des objets ».", "Matrices : M [i, j] en algorithme, M[i][j] en Python.", "Procédure : paramètre @ en algorithme, global en Python, aucun return.", "Fonction : un seul Retourner, un seul résultat simple.", "Python : numpy.array, import pickle as pic, isdecimal, dict(…) pour les enregistrements ; ni append, ni +=, ni break."]
 page("index.html", "Accueil", bandeau("Guide de l'enseignant", "Enseigner l'algorithmique avec la bonne convention", "Pour chaque notion, la syntaxe algorithmique et son implémentation Python, de la 2ème année au Bac.", [f"{len(D)} éléments", "Algorithme ↔ Python"]) +
  f'<div class="page pleine"><h2 class="titre-section">Choisir un niveau</h2><div class="niveaux">{cartes}</div><h2 class="titre-section">Les règles qui reviennent à tous les niveaux</h2><div class="retenir"><ul class="coches">{"".join("<li>%s</li>" % esc(r) for r in regles)}</ul></div>'
- '<div class="enc att" style="margin-top:24px"><b class="ico">!</b><span>Sources : Conventions algorithmiques et implémentation en Python (2021-2022), aides pédagogiques 2024-2025 (Bac) et 2026 (2ème, 3ème). Fins de structure selon la convention 2024 (Fin Pour, Fin Tant que, Fin Selon) ; la convention 2021 écrivait FinPour, FinTantque, FinSelon.</span></div></div>')
+ '<div class="enc att" style="margin-top:24px"><b class="ico">!</b><span>Sources : Conventions algorithmiques 2024-2025 (convention de référence), Conventions algorithmiques et implémentation en Python 2021-2022 (Python et points absents de la 2024), aides pédagogiques 2024-2025 (Bac) et 2026 (2ème, 3ème). Quand les deux conventions diffèrent, la 2024 s\'applique.</span></div></div>')
 print("ok", len(D))

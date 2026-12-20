@@ -14,5 +14,6 @@ Les données sont dans `_source/convention/elements.json`. Après modification :
 Settings → Pages → Deploy from a branch → `main` / racine.
 
 ## Sources
-- Conventions algorithmiques & implémentation en Python (2021-2022)
+- Conventions algorithmiques 2024-2025 (référence)
+- Conventions algorithmiques & implémentation en Python (2021-2022) : Python et points absents de la 2024
 - Aides pédagogiques 2024-2025 (Bac SI) et 2026 (2ème, 3ème)
