@@ -160,7 +160,11 @@ CAPS = [
  ("pgcd","4ème (Bac)","Le PGCD d'Euclide","(a, b) devient (b, a Mod b) jusqu'à b = 0.","Capsule_PGCD_Bac.mp4"),
  ("nombre-premier","4ème (Bac)","Le nombre premier","On teste les diviseurs d = 2, 3, 4…","Capsule_Premier_Bac.mp4"),
  ("puissance-rapide","4ème (Bac)","La puissance rapide","n pair : on élève au carré ; n impair : a × aⁿ⁻¹.","Capsule_Puissance_Rapide_Bac.mp4"),
- ("palindrome","4ème (Bac)","Le palindrome récursif","On compare les extrémités, puis on recommence.","Capsule_Palindrome_Bac.mp4")]
+ ("palindrome","4ème (Bac)","Le palindrome récursif","On compare les extrémités, puis on recommence.","Capsule_Palindrome_Bac.mp4"),
+ ("facteurs-premiers","4ème (Bac)","Les facteurs premiers","Décomposer un entier en produit de facteurs premiers : 60 = 2 x 2 x 3 x 5.","Capsule_Facteurs_Premiers_Bac.mp4"),
+ ("anagrammes","4ème (Bac)","Les anagrammes","Deux mots avec les mêmes lettres : POS, EFFACER et récursivité.","Capsule_Anagrammes_Bac.mp4"),
+ ("serie-harmonique","4ème (Bac)","La série harmonique","Répéter … Jusqu'à : additionner 1/n jusqu'à dépasser k.","Capsule_Harmonique_Bac.mp4"),
+ ("tri-fichier-texte","4ème (Bac)","Trier les lignes d'un fichier texte","Lire les lignes dans un tableau, trier, réécrire le fichier.","Capsule_Tri_Fichier_Bac.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
 page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
     + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
