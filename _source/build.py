@@ -120,7 +120,11 @@ CAPS = [
  ("repeter-jusqua","2ème","La boucle Répéter … Jusqu'à","Exécuter d'abord, tester ensuite.","Capsule_Repeter_Jusqua_2eme.mp4"),
  ("tri-a-bulles","3ème","Le tri à bulles","Échanger les voisins jusqu'à ce que le tableau soit trié.","Capsule_Tri_a_Bulles_3eme.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
-page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><section class="module">{cc}</section></div>')
+page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
+    + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
+a.forEach(function(e){e.style.display=(ok&&e.id!==h)?'none':'';});document.getElementById('toutes').style.display=ok?'block':'none';
+if(ok){var v=document.querySelector('#'+h+' video');if(v)v.scrollIntoView({block:'center'});}}
+window.addEventListener('hashchange',f);f();})();</script>""")
 
 # Accueil
 cartes = "".join(f'<a class="niveau-carte" href="niveau-{n}.html" style="--c:var(--n{n})"><div class="haut"><b>{n}</b><div><h3>{TITRES[n][0]}</h3><p>{TITRES[n][1]}</p></div></div><ul><li>{TITRES[n][2]}</li></ul></a>' for n in (2, 3, 4))
