@@ -39,10 +39,10 @@
 "c": "Objets et types",
 "e": "Tableau à une dimension",
 "a": "Déclaration des objets\nT | Tableau de 10 Entier\n\nNouveau type\nTab = Tableau de 10 Entier",
-"p": "import numpy as np\nT = np.array([int()] * 10)\nT = np.array([str] * 50)   # chaînes",
+"p": "import numpy as np\nT = np.array([int()] * 10)\nT = np.array([float()] * 100)\nT = np.array([bool()] * 10)\nT = np.array([str()] * 50, dtype = object)\nT = np.array([str] * 50)\nT = np.array([0] * 10, int)   # initialisation",
 "d": "Les indices commencent à 0 : T[0] … T[N-1].",
 "n": 2,
-"r": "Chaînes : np.array([str] * N) ou dtype = object. Jamais de liste avec append."
+"r": "Chaînes : dtype = object, ou str sans parenthèses, pour que chaque case garde la chaîne entière. Éléments de même type, indice de la 1ère case = 0, accès T[i]. Jamais de liste avec append."
 },
 {
 "c": "Entrées / sorties",
@@ -114,7 +114,7 @@
 "p": "if Sélecteur == Val1:\n    Traitement1\nelif Sélecteur in {Val2, Val3, Val4}:\n    Traitement2\nelif Sélecteur in range(Val5, Val6 + 1):\n    Traitement3\nelse:\n    TraitementN",
 "d": "Choix multiple. Le sélecteur doit être de type scalaire. Une valeur, plusieurs valeurs séparées par des virgules ou un intervalle Valeur .. Valeur.",
 "n": 2,
-"r": "Python ≥ 3.10 : match / case. La convention 2021 écrivait FinSelon."
+"r": "Python ≤ 3.9 : if / elif (ci-contre) ; Python ≥ 3.10 : match / case, avec case Val2 | Val3 | Val4 et case Sélecteur if Val5 <= Sélecteur <= Val6. Pour un intervalle de caractères, utiliser le code ASCII (ord). La convention 2021 écrivait FinSelon."
 },
 {
 "c": "Structures itératives",
@@ -141,23 +141,23 @@
 "p": "valide = False\nwhile valide == False:\n    Traitement\n    valide = (Condition de sortie)",
 "d": "Boucle exécutée au moins une fois, arrêt quand la condition devient vraie.",
 "n": 2,
-"r": "Pas d'équivalent Python : indicateur valide. Ni break, ni continue, ni pass."
+"r": "Pas d'équivalent Python : indicateur valide. Ni break, ni continue, ni pass. La structure Répéter doit être enseignée bien qu'elle n'ait pas de correspondance en Python (convention 2021)."
 },
 {
 "c": "Modules",
 "e": "Procédure",
 "a": "Procédure Saisir (@n : Entier)\nDEBUT\n  Traitement\nFIN",
 "p": "def maj():\n    global s\n    ...",
-"d": "Module sans valeur de retour. Mode de passage par référence (adresse) : le symbole @ avant le nom du paramètre. Appel : Nom_procédure (pe1, pe2, …).",
+"d": "Module sans valeur de retour. Mode de passage par référence (adresse) : le symbole @ avant le nom du paramètre ; plusieurs paramètres de même type passés par adresse : @ A, B : Entier. Appel : Nom_procédure (pe1, pe2, …), c'est une instruction.",
 "n": 2,
-"r": "En Python : variable déclarée global, aucun return."
+"r": "Python (convention 2021) : 1ère démarche = paramètres par adresse absents de l'entête et déclarés global dans le corps (aucun return) ; 2ème démarche = return des valeurs. Le guide retient la 1ère démarche."
 },
 {
 "c": "Modules",
 "e": "Fonction … Retourner",
 "a": "Fonction carre (x : Entier) : Entier\nDEBUT\n  Retourner x * x\nFIN\n\nr ← carre (5)",
 "p": "def carre(x):\n    return x * x",
-"d": "Une fonction retourne un seul résultat de type simple (entier, réel, booléen, caractère, chaîne). Son appel est une expression.",
+"d": "Une fonction retourne un seul résultat de type simple (entier, réel, booléen, caractère, chaîne). L'appel d'une fonction est une expression.",
 "n": 2,
 "r": "Un tableau ne se retourne pas : il se passe en paramètre (procédure)."
 },
@@ -166,7 +166,7 @@
 "e": "Paramètres formels et effectifs",
 "a": "Procédure p (a : Entier, @b : Entier)\n  ...\np (5, y)",
 "p": "def p(a): ...   p(5)",
-"d": "Les paramètres formels sont dans l'en-tête, les effectifs dans l'appel. @ = mode de passage par résultat.",
+"d": "Les paramètres effectifs (pe) et formels (pf) s'accordent en ordre, en nombre et en type.",
 "n": 2,
 "r": ""
 },
@@ -191,20 +191,20 @@
 {
 "c": "Enregistrements",
 "e": "Type Enregistrement",
-"a": "Nouveau type\nEleve = Enregistrement\n  nom : Chaîne\n  moy : Réel\nFin\n\nDéclaration des objets\nE | Eleve",
-"p": "E = dict(nom=str(), moy=float())",
-"d": "Un champ se lit avec le point : E.nom en algorithme ; E[\"nom\"] en Python. Un enregistrement s'affecte en totalité (e1 ← e2) ou champ par champ.",
+"a": "Nouveau type\nDate = Enregistrement\n  jour, mois, annee : Entier\nFin\nEleve = Enregistrement\n  nom : Chaîne de caractères\n  naissance : Date\n  moy : Réel\nFin\n\nDéclaration des objets\nE | Eleve",
+"p": "E = dict(nom=str(), naissance=dict(jour=int(), mois=int(), annee=int()), moy=float())\nE[\"naissance\"][\"annee\"] = 2008",
+"d": "Deux méthodes : déclaration directe dans « Déclaration des objets » (Enregistrement … Fin) ou via un nouveau type nommé. Des champs de même type se regroupent (Champ2, Champ3 : Type2). Un champ peut être lui-même un enregistrement (le type interne est défini avant) : accès E.naissance.annee. Affectation en totalité (e1 ← e2) ou champ par champ.",
 "n": 3,
-"r": "La convention 2021 appelait ce tableau T.D.N.T."
+"r": "Imbrication et tableaux d'enregistrements : convention 2021 (6.3.3). Python : dict(…) au lieu de { } selon les règles du guide."
 },
 {
 "c": "Enregistrements",
 "e": "Tableau d'enregistrements",
-"a": "Déclaration des objets\nT | Tableau de 30 Eleve",
-"p": "T = array([dict] * 30)",
-"d": "Chaque case contient un enregistrement.",
+"a": "Déclaration des objets\nT | Tableau de 30 Eleve\n\nT[i].nom ← \"Ali\"\nT[i].naissance.annee ← 2008",
+"p": "T = np.array([None] * 30)\nfor i in range(30):\n    T[i] = dict(nom=str(), moy=float())\nT[i][\"nom\"] = \"Ali\"",
+"d": "Le type d'élément doit être un type nommé (Eleve) défini dans « Nouveau type ». Accès : T[i].champ ; avec imbrication T[i].naissance.annee.",
 "n": 3,
-"r": ""
+"r": "Les conventions ne donnent pas de déclaration Python d'un tableau d'enregistrements : chaque case reçoit son propre dict (ne pas écrire [dict(…)] * 30, qui partage un même dict)."
 },
 {
 "c": "Recherches",
@@ -244,10 +244,10 @@
 },
 {
 "c": "Arithmétique",
-"e": "PGCD, PPCM, nombres premiers",
+"e": "PGCD, PPCM, nombres premiers, décomposition en facteurs premiers",
 "a": "Fonction pgcd(a, b : Entier) : Entier",
 "p": "def pgcd(a, b): ...",
-"d": "Algorithmes d'Euclide, nombres premiers, décomposition en facteurs premiers.",
+"d": "Calculs arithmétiques au programme de la 3ème (aide pédagogique 2026) : PGCD, PPCM, nombres premiers, décomposition en facteurs premiers et règles de divisibilité.",
 "n": 3,
 "r": ""
 },
@@ -294,16 +294,16 @@
 "p": "f = open(\"chemin/nom.txt\", \"r\")\nch = f.readline().rstrip()\nf.write(ch + \"\\n\")\nf.close()",
 "d": "Déclaration : f | Fichier Texte. Modes : \"r\" lecture, \"w\" écriture (création), \"a\" ajout à la fin. Lire (f, ch) lit la totalité du fichier.",
 "n": 4,
-"r": "rstrip() supprime le retour à la ligne lu."
+"r": "rstrip() supprime le retour à la ligne lu. Le pointeur est initialement à zéro."
 },
 {
 "c": "Fichiers",
 "e": "Fichiers de données (typés)",
 "a": "Ouvrir (\"Chemin\\Nom_physique\", f, \"rb\")\nLire (f, Objet)\nEcrire (f, Objet)\nFin_fichier (f)\nFermer (f)",
 "p": "import pickle as pic\nf = open(\"chemin/nom.dat\", \"rb\")\ne = pic.load(f)\npic.dump(e, f)\nf.close()",
-"d": "Déclaration : f | Fichier de Type_élément. Modes : \"rb\" lecture, \"wb\" écriture (création), \"ab\" ajout à la fin.",
+"d": "Déclaration : f | Fichier de Type_élément (le type d'élément peut être un enregistrement). Modes : \"rb\" lecture, \"wb\" écriture (création), \"ab\" ajout à la fin. Le pointeur est initialement à zéro.",
 "n": 4,
-"r": "Alias obligatoire : import pickle as pic."
+"r": "Alias obligatoire : import pickle as pic. Fin_fichier n'a pas de correspondance en Python : on lit dans un try / except (convention 2021)."
 },
 {
 "c": "Récursivité",
@@ -330,7 +330,7 @@
 "p": "setText, text, clear, currentText, isChecked",
 "d": "Objets et méthodes de l'annexe Qt 2026 pour la 3ème année.",
 "n": 3,
-"r": "Messages d'erreur : QMessageBox.critical uniquement."
+"r": "Messages d'erreur : QMessageBox.critical uniquement. Aide pédagogique 2026 : une seule interface par activité, widgets et méthodes de l'annexe PyQt 2026 ; la mise en forme n'est pas un objectif d'apprentissage."
 },
 {
 "c": "Interface Qt Designer",
@@ -344,20 +344,20 @@
 {
 "c": "Opérateurs",
 "e": "Appartenance ∈",
-"a": "x ∈ {v1, v2, v3}\nx ∈ [a .. b]",
-"p": "x in {v1, v2, v3}\nx in range(a, b + 1)",
+"a": "x ∈ {v1, v2, v3}\nx ∈ [vi .. vf]\nvi ≤ x ≤ vf",
+"p": "x in {v1, v2, v3}\nx in range(vi, vf + 1)      # entiers\nvi <= x <= vf               # entiers ou caractères\nord(x) in range(ord(vi), ord(vf) + 1)   # caractères",
 "d": "Appartenance d'un entier ou d'un caractère à un ensemble {v1, v2, …} ou à un intervalle [vi .. vf].",
 "n": 2,
-"r": ""
+"r": "Convention 2024 : entier ou caractère (la 2021 ajoutait le booléen). Notations Python et écriture vi ≤ x ≤ vf : convention 2021."
 },
 {
 "c": "Fonctions prédéfinies",
 "e": "Abs, Ent, Arrondi, RacineCarré, Aléa",
 "a": "N ← Abs (x)\nN ← Ent (x)\nN ← Arrondi (x)\nr ← RacineCarré (x)\nN ← Aléa (vi, vf)",
-"p": "int(X)\nround(X)\nfrom math import sqrt ; sqrt(X)\nfrom random import randint ; randint(a, b)",
+"p": "abs(X)\nint(X)\nround(X)\nfrom math import sqrt ; sqrt(X)\nfrom random import randint ; randint(Vi, Vf)",
 "d": "Fonctions sur les types numériques : valeur absolue, partie entière, entier le plus proche, racine carrée (x positif), entier aléatoire de [vi, vf].",
 "n": 2,
-"r": "round(2.5) donne 2 en Python (entier pair le plus proche)."
+"r": "round(2.5) donne 2 en Python (entier pair le plus proche). sqrt d'un nombre négatif provoque une erreur."
 },
 {
 "c": "Fonctions prédéfinies",
@@ -430,5 +430,32 @@
 "d": "Condition généralisée : plusieurs conditions à la suite, le Sinon final est facultatif.",
 "n": 2,
 "r": ""
+},
+{
+"c": "Arithmétique",
+"e": "PGCD, PPCM, nombres premiers, décomposition en facteurs premiers",
+"a": "Fonction pgcd(a, b : Entier) : Entier",
+"p": "def pgcd(a, b): ...",
+"d": "Calculs arithmétiques au programme de la 3ème (aide pédagogique 2026) : PGCD, PPCM, nombres premiers, décomposition en facteurs premiers et règles de divisibilité.",
+"n": 3,
+"r": ""
+},
+{
+"c": "Opérateurs",
+"e": "Comparaison : = ≠ > ≥ < ≤",
+"a": "a = b ; a ≠ b ; a > b ; a ≥ b ; a < b ; a ≤ b",
+"p": "a == b ; a != b ; a > b ; a >= b ; a < b ; a <= b",
+"d": "Opérateurs de comparaison, applicables à tout type ordonné.",
+"n": 2,
+"r": "Ne pas confondre l'égalité = (algorithme) et == (Python) avec l'affectation ← (algorithme) et = (Python)."
+},
+{
+"c": "Opérateurs",
+"e": "Priorités des opérateurs",
+"a": "1. ( )\n2. * ; / ; Div ; Mod\n3. + ; -\n4. = ; ≠ ; > ; ≥ ; < ; ≤\nLogiques : Non, puis Et, puis Ou",
+"p": "( ) ; * / // % ; + - ; comparaisons ; not, puis and, puis or",
+"d": "Ordre d'évaluation d'une expression : parenthèses, multiplications et divisions, additions et soustractions, comparaisons ; pour les logiques Non, Et, Ou.",
+"n": 2,
+"r": "Notion de la convention 2021 (4), non reprise par la 2024."
 }
 ]
