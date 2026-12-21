@@ -192,7 +192,11 @@ CAPS = [
  ("matrice-symetrique","4ème (Bac)","La matrice symétrique","Comparer M[l, c] et M[c, l] au-dessus de la diagonale.","Capsule_Matrice_Symetrique_Bac.mp4"),
  ("nombre-de-chiffres","4ème (Bac)","Le nombre de chiffres récursif","Compter les chiffres avec n Div 10.","Capsule_Nombre_Chiffres_Bac.mp4"),
  ("somme-alternee","4ème (Bac)","La somme alternée","0 − 1 + 2 − 3 + … ± N avec un test de parité.","Capsule_Somme_Alternee_Bac.mp4"),
- ("palindrome-binaire","4ème (Bac)","Le palindrome binaire","Renverser l'écriture binaire avec Mod 2 et Div 2.","Capsule_Palindrome_Binaire_Bac.mp4")]
+ ("palindrome-binaire","4ème (Bac)","Le palindrome binaire","Renverser l'écriture binaire avec Mod 2 et Div 2.","Capsule_Palindrome_Binaire_Bac.mp4"),
+ ("nombre-occurrences","4ème (Bac)","Le nombre d'occurrences","Compter combien de fois X apparaît dans T.","Capsule_Nombre_Occurrences_Bac.mp4"),
+ ("diagonales-matrice","4ème (Bac)","Les diagonales d'une matrice","M[i, i] et M[i, n − 1 − i] avec une seule boucle.","Capsule_Diagonales_Matrice_Bac.mp4"),
+ ("somme-pairs-recursive","4ème (Bac)","La somme des éléments pairs récursive","Traiter la dernière case puis le reste du tableau.","Capsule_Somme_Pairs_Recursive_Bac.mp4"),
+ ("fraction-irreductible","4ème (Bac)","La fraction irréductible","Diviser numérateur et dénominateur par le PGCD.","Capsule_Fraction_Irreductible_Bac.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
 page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
     + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
