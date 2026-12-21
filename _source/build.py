@@ -184,7 +184,11 @@ CAPS = [
  ("fusion-tableaux","4ème (Bac)","Fusion de deux tableaux triés","Trois indices i, j, k : on copie le plus petit, puis on recopie les restes.","Capsule_Fusion_Tableaux_Bac.mp4"),
  ("binaire-hexadecimal","4ème (Bac)","Du binaire à l'hexadécimal","Groupes de 4 bits : 1011110 donne 5E.","Capsule_Bin_Hexa_Bac.mp4"),
  ("monnaie-stock-limite","4ème (Bac)","Rendre la monnaie avec un stock","Glouton avec un nombre limité de pièces : nb ≤ S[i].","Capsule_Monnaie_Stock_Bac.mp4"),
- ("chiffrement-decalage","4ème (Bac)","Le chiffrement par décalage","Chaque lettre décalée de k positions, modulo 26.","Capsule_Cesar_Bac.mp4")]
+ ("chiffrement-decalage","4ème (Bac)","Le chiffrement par décalage","Chaque lettre décalée de k positions, modulo 26.","Capsule_Cesar_Bac.mp4"),
+ ("tri-comptage","4ème (Bac)","Le tri par comptage","Compter chaque note, puis réécrire dans l'ordre, sans comparer.","Capsule_Tri_Comptage_Bac.mp4"),
+ ("ligne-pascal","4ème (Bac)","Une ligne du triangle de Pascal","Un seul tableau mis à jour de droite à gauche.","Capsule_Ligne_Pascal_Bac.mp4"),
+ ("pi-quart-cercle","4ème (Bac)","π par le quart de cercle","Aire du quart de cercle par rectangles, puis multiplier par 4.","Capsule_Pi_Cercle_Bac.mp4"),
+ ("limite-suite","4ème (Bac)","La limite d'une suite","On s'arrête quand deux termes consécutifs sont très proches.","Capsule_Limite_Suite_Bac.mp4")]
 cc = "".join(f'<article class="notion" id="{i}"><div class="notion-tete"><h3>{esc(t)}</h3></div><div class="notion-corps"><p><b>{n} année.</b> {esc(d)}</p><video controls preload="metadata" playsinline style="width:100%;max-width:760px;border-radius:10px;background:#fff;border:1px solid #d5e0ee"><source src="assets/capsules/{f}" type="video/mp4"></video></div></article>' for i, n, t, d, f in CAPS)
 page("capsules.html", "Capsules vidéo", bandeau("Capsules vidéo", "Une notion, une capsule", "Les QR codes des livres d'algorithmique ouvrent directement la capsule de la notion.", [f"{len(CAPS)} capsules", "Voix off · Zouaghi Mohamed"]) + f'<div class="page pleine"><p id="toutes" style="display:none;margin:0 0 14px"><a class="btn" href="capsules.html" style="display:inline-block;padding:9px 16px;border-radius:10px;background:#1f5fa8;color:#fff;text-decoration:none;font-weight:700">▶ Voir toutes les capsules</a></p><section class="module">{cc}</section></div>'
     + """<script>(function(){function f(){var h=decodeURIComponent(location.hash.slice(1)),a=document.querySelectorAll('.notion'),ok=false;if(h){a.forEach(function(e){if(e.id===h)ok=true;});}
